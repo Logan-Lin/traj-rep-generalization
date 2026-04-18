@@ -8,12 +8,75 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers]{natbib}
 
-\title{Title}
+\title{Representation Learning of Trajectories that Generalizes Across Regions, Modes, and Tasks}
+\author{
+  Christian S. Jensen (csj@cs.aau.dk)
+  \and
+  Yan Lin (lyan@cs.aau.dk)
+}
 \date{}
 
 \begin{document}
 
 \maketitle
+
+\section*{Motivation}
+
+Trajectory representation learning has focused on producing embeddings that generalize across downstream tasks.
+Methods such as t2vec~\cite{li2018t2vec}, START~\cite{jiang2023start}, CTLE~\cite{lin2021ctle}, and MMTEC~\cite{lin2023mmtec} pre-train trajectory encoders so that a single set of embeddings can support trajectory similarity computation, prediction, recovery, travel time estimation, and other tasks.
+This line of work has made substantial progress on task generalization.
+
+Two other dimensions of generalization are largely overlooked: generalization across geographic regions and across transportation modes.
+Most methods are trained and evaluated within a single city or maritime area, and their embeddings do not transfer well to new regions.
+TransferTraj~\cite{lin2025transfertraj} is a recent exception that achieves region transferability for vehicle trajectories through relative spatial encoding and environment-aware routing.
+However, all existing methods operate within a single transportation mode.
+Vehicle trajectories on road networks and vessel trajectories in maritime settings have fundamentally different spatial environments and sampling characteristics, and no method produces representations that generalize across such different modes.
+
+This project develops trajectory representation learning that generalizes not only across tasks but also across geographic regions and transportation modes (vehicles and vessels).
+The key idea is to model trajectories relative to their underlying environment by abstracting both road networks and depth contours as polylines, and to adapt position encoding techniques to handle the vastly different sampling intervals found across modes.
+
+\section*{Background}
+
+Trajectory data records sequences of time-stamped locations of moving objects.
+Two prominent transportation modes are vehicle trajectories collected via GPS and vessel trajectories collected via AIS (Automatic Identification System)~\cite{yang2019ais}.
+Vehicle trajectories are constrained to road networks~\cite{chen2023rntrajrec} and are typically sampled at moderate, relatively regular intervals.
+Vessel trajectories move through open water along shipping lanes and near depth contours, with sampling intervals that range from a few seconds near port to several minutes at sea.
+
+The dominant approach to trajectory representation learning pre-trains an encoder on a self-supervised objective and uses the learned embeddings for multiple downstream tasks.
+t2vec~\cite{li2018t2vec} learns embeddings via sequence-to-sequence reconstruction.
+START~\cite{jiang2023start} and CTLE~\cite{lin2021ctle} incorporate road network structure and temporal context.
+MMTEC~\cite{lin2023mmtec} uses multi-view contrastive learning.
+TransferTraj~\cite{lin2025transfertraj} achieves both task and region transfer through rotary position embeddings that capture relative spatial information and a mixture-of-experts module that routes based on local spatial context.
+All these methods are developed for vehicle trajectories and depend on road network structure as spatial context.
+
+Generalization across transportation modes, where different types of moving objects operate in different environments, remains unaddressed.
+Two concrete challenges make this difficult.
+First, vehicle and vessel trajectories exist in different spatial contexts (road networks vs.\ open water with depth contours), so coordinate embeddings and context encoders designed for one mode do not transfer to the other.
+Second, sampling intervals differ drastically across and within modes, and existing models degrade when encountering intervals outside their training distribution.
+Rotary position embeddings~\cite{su2024roformer} offer a foundation for encoding relative spatiotemporal information, and context window extension techniques from the NLP domain~\cite{peng2023yarn} provide inspiration for handling interval variation.
+
+\section*{Methodology}
+
+This project explores how to learn trajectory representations that generalize across transportation modes, regions, and tasks.
+We identify three key challenges and outline directions for addressing them.
+The study will use vehicle GPS trajectory data and vessel AIS trajectory data, with evaluation on downstream tasks including trajectory prediction~\cite{kong2018hst}, trajectory recovery~\cite{chen2023rntrajrec}, and anomaly detection~\cite{liu2020anomaly}.
+
+\paragraph{Unified Environment Representation.}
+A central challenge is that vehicle and vessel trajectories interact with fundamentally different spatial environments.
+One promising direction is to abstract both road networks and depth contours as sets of polylines and describe each trajectory point by its relative position to nearby polyline segments.
+This would remove the dependence on absolute coordinates and mode-specific context structures, potentially enabling a shared encoder to process trajectories from both modes.
+We plan to explore how well this polyline abstraction captures the relevant spatial context for each mode and what information is lost compared to richer, mode-specific representations.
+
+\paragraph{Relative Spatiotemporal Encoding.}
+Given a unified environment representation, the model needs an encoding scheme that captures the relative spatiotemporal relationships between trajectory points and their environment.
+Rotary position embeddings~\cite{su2024roformer}, which have shown promise for encoding relative spatial information in TransferTraj~\cite{lin2025transfertraj}, are a natural starting point.
+We plan to explore how to extend such encodings to incorporate point-to-polyline relationships and how to handle the different spatial scales and movement dynamics present across modes.
+
+\paragraph{Sampling Interval Generalization.}
+Vehicle trajectories are typically recorded every few seconds, while vessel AIS data can range from a few seconds near port to several minutes at sea.
+This large variation in sampling intervals poses a challenge for any shared model.
+The NLP community has developed techniques for extending the context window of large language models beyond training-time lengths~\cite{peng2023yarn}, and we plan to explore whether similar frequency scaling strategies can be adapted to handle the temporal variation in trajectory data.
+More broadly, we aim to investigate what makes a trajectory encoding robust to sampling interval variation and how to train a single model that accommodates both densely and sparsely sampled trajectories.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
