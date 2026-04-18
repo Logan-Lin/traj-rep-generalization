@@ -30,8 +30,15 @@ TransferTraj~\cite{lin2025transfertraj} is a recent exception that achieves regi
 However, all existing methods assume a single transportation mode.
 Vehicle trajectories on road networks and vessel trajectories at sea have fundamentally different spatial environments and sampling characteristics, and no method produces representations that generalize across such different modes.
 
-This project develops trajectory representation learning that generalizes not only across tasks but also across geographic regions and transportation modes (vehicles and vessels).
+This project develops trajectory representation learning that generalizes not only across tasks but also across geographic regions and transportation modes (vehicles and vessels), as illustrated in Figure~\ref{fig:method}.
 The key idea is to model trajectories relative to their underlying environment by abstracting both road networks and depth contours as polylines, and to adapt position encoding techniques to handle the vastly different sampling intervals found across modes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/method}
+  \caption{Overview of the trajectory representation learning pipeline. Trajectories from different transportation modes are fed into a shared representation learning model that produces embeddings for downstream tasks.}
+  \label{fig:method}
+\end{figure}
 
 \section*{Background}
 
