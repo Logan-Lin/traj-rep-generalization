@@ -24,4 +24,5 @@ jobs:
         with:
           files: |
             out/main.pdf
+            out/presentation.pdf
           body: "Compiled LaTeX document"
