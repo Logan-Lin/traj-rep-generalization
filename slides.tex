@@ -74,6 +74,13 @@ Christian S. Jensen\and
             \includegraphics[keepaspectratio, scale=0.5]{aau-logo-left-uk.pdf}
         \end{center}
     \end{figure}
+
+\note{
+I will present two projects that we are proposing.
+With the shared background of trajectory machine learning.
+
+So, let's start with that.
+}
 \end{frame}
 
 \begin{frame}    
@@ -101,7 +108,7 @@ As their name suggests, they record the movement of a vehicle and a vessel, resp
 % TODO: Common trajectory-related tasks and their corresponding real-world use cases
 
 \note{
-Trajectory data is useful, seeing there are lots of trajectory-related tasks that can be performed on the data.
+Trajectory data is useful, since there are lots of trajectory-related tasks that can be performed on the data.
 
 For example, anomaly detection that identifies behaviors of vehicles or vessels that deviate from normal patterns, and trajectory recovery that fills gaps in the recorded trajectory to more accurately represent the continuous movement.
 
@@ -113,8 +120,8 @@ These tasks have direct real-world use cases, for example Uber can use anomaly d
 % TODO: Motivation for trajectory machine learning
 
 \note{
-And within that context, trajectory machine learning is valuable, since they are effective in finding patterns from trajectory data, and performing trajectory-related tasks automatically.
-Which can be tedious or outright impractical for us human to do manually.
+And within that context, trajectory machine learning is valuable, since it is effective in finding patterns from trajectory data, and performing trajectory-related tasks automatically.
+Which can be tedious or outright impractical for us humans to do manually.
 
 That leads to our first project proposal.
 }
@@ -137,7 +144,7 @@ If we were to use a dedicated machine learning model for each one of the combina
 % TODO: Motivation for using RL techniques to implement trajectory ML
 
 \note{
-Instead, one of the more optimum approach would be to use representation learning techniques.
+Instead, one of the more optimal approaches would be to use representation learning techniques.
 
 Ideally, we want to have one unified representation learning model, which is capable of learning latent representations (in the form of embedding vectors) of trajectories sourced from different modes and regions, and can be used to perform various tasks.
 }
@@ -150,8 +157,8 @@ Ideally, we want to have one unified representation learning model, which is cap
 As of right now, trajectory representation learning that can generalize across different tasks is nothing new.
 But generalization across modes and regions is challenging and relatively understudied.
 
-Back to the two examples we saw eariler, vechicle trajectories on road networks and vessel trajectories at sea live in fundamentally different spatial environments. They are also usually sampled at vastly different intervals.
-All these factors make it challenging for creating a representation learning model that generalize across vehicle and vessel trajectories.
+Back to the two examples we saw earlier, vehicle trajectories on road networks and vessel trajectories at sea live in fundamentally different spatial environments. They are also usually sampled at vastly different intervals.
+All these factors make it challenging to create a representation learning model that generalizes across vehicle and vessel trajectories.
 }
 \end{frame}
 
@@ -168,14 +175,14 @@ So, this project aims to develop trajectory representation learning that general
 
 \note{
 And while the problem is challenging, we already have a few promising directions to explore.
-One of them is to find a unified representation of the spatial information of trajectory points in different spatial environments. For example, by abstracting both road networks and depth contours as sets of polylines and describe each trajectory point by its relative position to nearby polyline segments.
+One of them is to find a unified representation of the spatial information of trajectory points in different spatial environments. For example, by abstracting both road networks and depth contours as sets of polylines and describing each trajectory point by its relative position to nearby polyline segments.
 }
 \end{frame}
 
 \begin{frame}{Methodology: Generalized Sampling Interval Handling}
 
 \note{
-Another direction is to deal with variation in sampling intervals taking inspirations from the LLM community.
+Another direction is to deal with variation in sampling intervals, taking inspiration from the LLM community.
 They have developed techniques for extending the context window of LLMs beyond training-time lengths, and we plan to explore whether similar scaling strategies can be adapted to handle the sampling interval variation in trajectory data.
 
 And this concludes our first project. Moving to the second one.
@@ -186,16 +193,16 @@ And this concludes our first project. Moving to the second one.
 
 \section{Data Foundation Assessment}
 
-\begin{frame}{Diminising Returns of Model Architecture Grinding}
-% TODO: How grinding "new designs" in NN architectures yields diminising returns in trajectory ML
+\begin{frame}{Diminishing Returns of Model Architecture Grinding}
+% TODO: How grinding "new designs" in NN architectures yields diminishing returns in trajectory ML
 
 \note{
-Where we return our focus to one trajectory-related task. Usually, the primiary goal is to improve the accuracy of that task.
+Where we return our focus to one trajectory-related task. Usually, the primary goal is to improve the accuracy of that task.
 
 For the past few years, the dominant approach towards this goal is to grind the design of machine learning model architectures.
 
-However, at this point, this approach yields diminising returns in most cases.
-It also go against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real "problem" in existing ML model architectures.
+However, at this point, this approach yields diminishing returns in most cases.
+It also goes against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real "problem" in existing ML model architectures.
 }
 \end{frame}
 
@@ -223,7 +230,7 @@ And little work exists on principled data curation or augmentation to improve th
 % TODO: The end goal of this project, and the (planned) methodology
 
 \note{
-And that leads to the goal of this project, which is to building the data foundation for trajectory ML. More specifically, studying how the quality of training data affects model performance and how it can be systematically improved.
+And that leads to the goal of this project, which is to build the data foundation for trajectory ML. More specifically, studying how the quality of training data affects model performance and how it can be systematically improved.
 }
 \end{frame}
 
