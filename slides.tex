@@ -1,0 +1,253 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[T1]{fontenc} 
+\usepackage[default]{sourcesanspro}
+\usepackage{newtxsf}
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{wrapfig}
+\usepackage{url}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{fontawesome5}
+
+\usepackage{etoolbox}
+%\usefonttheme[onlymath]{serif}
+
+\author{
+Christian S. Jensen\and
+\underline{Yan Lin}
+}
+\title{Making New Moves in Trajectory Machine Learning}
+\subtitle{Representation Learning Generalization and Data Foundation Assessment}
+\institute{
+    \href{https://www.yanlincs.com}{www.yanlincs.com}
+}
+\date{May 6th, 2026}
+\usepackage{AAU}
+% \AtBeginSection{}  % Remove section title slides
+\AtBeginSubsection{}  % Remove subsection title slides
+\setbeamertemplate{navigation symbols}{}  % Remove bottom nav tools
+% \setbeamertemplate{headline}{}  % Remove top navbar
+\ifdefined\hidenotes\else
+  \setbeameroption{show notes on second screen=right}
+  \hypersetup{pdfkeywords={SP-Right}}
+\fi
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+% set colors
+\definecolor{aauyellow}{RGB}{167, 131, 55}
+\definecolor{aaublue}{RGB}{32, 26, 78}
+\definecolor{aaured}{RGB}{152, 43, 28}
+\definecolor{textgrey}{RGB}{60, 60, 60}
+
+\setbeamercolor{normal text}{fg=textgrey}
+\usebeamercolor[fg]{normal text}
+
+\def\emphasis#1{\color{aaured}#1}
+\renewcommand{\thefootnote}{}
+
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+%- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- 
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[keepaspectratio, scale=0.5]{aau-logo-left-uk.pdf}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+\begin{frame}    
+\tableofcontents[sectionstyle=show,
+subsectionstyle=show/shaded/hide,
+subsubsectionstyle=show/shaded/hide]
+\end{frame}
+
+
+\section{Background: Trajectory Machine Learning}
+
+\begin{frame}{What is a Trajectory?}
+% TODO: A formal definition of trajectory, and examples of vehicle/vessel trajectories
+
+\note{
+A trajectory records the movement of an object or a human from a location to another.
+Formally, a trajectory is a sequence of points, with each point being a time-stamped location, so it is also a discretized representation of the continuous movement.
+
+Here you can see two examples of trajectories, a vehicle trajectory and a vessel trajectory.
+As their name suggests, they record the movement of a vehicle and a vessel, respectively.
+}
+\end{frame}
+
+\begin{frame}{How Useful are Trajectories?}
+% TODO: Common trajectory-related tasks and their corresponding real-world use cases
+
+\note{
+Trajectory data is useful, seeing there are lots of trajectory-related tasks that can be performed on the data.
+
+For example, anomaly detection that identifies behaviors of vehicles or vessels that deviate from normal patterns, and trajectory recovery that fills gaps in the recorded trajectory to more accurately represent the continuous movement.
+
+These tasks have direct real-world use cases, for example Uber can use anomaly detection to flag "bad actors"; and tasks like trajectory recovery can be used for intermediate data processing.
+}
+\end{frame}
+
+\begin{frame}{Why Machine Learning on Trajectories?}
+% TODO: Motivation for trajectory machine learning
+
+\note{
+And within that context, trajectory machine learning is valuable, since they are effective in finding patterns from trajectory data, and performing trajectory-related tasks automatically.
+Which can be tedious or outright impractical for us human to do manually.
+
+That leads to our first project proposal.
+}
+\end{frame}
+
+
+\section{Representation Learning Generalization}
+
+\begin{frame}{Why Representation Learning on Trajectories?}
+% TODO: Motivation for using RL techniques to implement trajectory ML
+
+\note{
+Let's assume we have trajectory data recording 3 different transportation modes, each from 3 different geographical regions, and we want to perform 3 different trajectory-related tasks on the data.
+
+If we were to use a dedicated machine learning model for each one of the combinations, we would need 27 models. For the sake of saving efforts in designing and implementing the models, as well as saving computational resources in training and deploying the models, we want to avoid doing that.
+}
+\end{frame}
+
+\begin{frame}{Why Representation Learning on Trajectories?}
+% TODO: Motivation for using RL techniques to implement trajectory ML
+
+\note{
+Instead, one of the more optimum approach would be to use representation learning techniques.
+
+Ideally, we want to have one unified representation learning model, which is capable of learning latent representations (in the form of embedding vectors) of trajectories sourced from different modes and regions, and can be used to perform various tasks.
+}
+\end{frame}
+
+\begin{frame}{Generalization Challenges}
+% TODO: Challenges of generalizing a trajectory RL model across geographic regions and across transportation modes
+
+\note{
+As of right now, trajectory representation learning that can generalize across different tasks is nothing new.
+But generalization across modes and regions is challenging and relatively understudied.
+
+Back to the two examples we saw eariler, vechicle trajectories on road networks and vessel trajectories at sea live in fundamentally different spatial environments. They are also usually sampled at vastly different intervals.
+All these factors make it challenging for creating a representation learning model that generalize across vehicle and vessel trajectories.
+}
+\end{frame}
+
+\begin{frame}{Project Goal: Generalized Trajectory Representation Learning}
+% TODO: The end goal of this project, and the (planned) methodology
+
+\note{
+Despite its challenging nature, it is a practical problem with much potential, and we aim to solve the problem in this project.
+So, this project aims to develop trajectory representation learning that generalizes not only across tasks but also across geographic regions and transportation modes (vehicles and vessels).
+}
+\end{frame}
+
+\begin{frame}{Methodology: Unified Spatial Representation}
+
+\note{
+And while the problem is challenging, we already have a few promising directions to explore.
+One of them is to find a unified representation of the spatial information of trajectory points in different spatial environments. For example, by abstracting both road networks and depth contours as sets of polylines and describe each trajectory point by its relative position to nearby polyline segments.
+}
+\end{frame}
+
+\begin{frame}{Methodology: Generalized Sampling Interval Handling}
+
+\note{
+Another direction is to deal with variation in sampling intervals taking inspirations from the LLM community.
+They have developed techniques for extending the context window of LLMs beyond training-time lengths, and we plan to explore whether similar scaling strategies can be adapted to handle the sampling interval variation in trajectory data.
+
+And this concludes our first project. Moving to the second one.
+}
+\end{frame}
+
+
+
+\section{Data Foundation Assessment}
+
+\begin{frame}{Diminising Returns of Model Architecture Grinding}
+% TODO: How grinding "new designs" in NN architectures yields diminising returns in trajectory ML
+
+\note{
+Where we return our focus to one trajectory-related task. Usually, the primiary goal is to improve the accuracy of that task.
+
+For the past few years, the dominant approach towards this goal is to grind the design of machine learning model architectures.
+
+However, at this point, this approach yields diminising returns in most cases.
+It also go against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real "problem" in existing ML model architectures.
+}
+\end{frame}
+
+\begin{frame}{Potential in Data Foundation}
+% TODO: Shown in other domains, how improvements in data foundation could contribute greatly and meaningfully to the performance of ML models
+
+\note{
+Meanwhile, other machine learning domains have demonstrated that data foundation, including data quality, curation, and augmentation, offers tremendous potential to achieve said goal of improving accuracy.
+}
+\end{frame}
+
+\begin{frame}{Missing Pieces in Trajectory Data Foundation}
+
+\note{
+And there are lots of missing pieces in the data foundation of trajectory machine learning.
+
+Trajectory data inherently can have lots of quality issues, like positional shift and missing points, and little effort exists on systematically assessing the quality of trajectory data.
+
+Most public trajectory datasets also have narrow coverage. That is to say, they are usually collected from a single city or maritime region and capture only a narrow set of trip purposes, road types, or vessel behaviors.
+And little work exists on principled data curation or augmentation to improve this situation.
+}
+\end{frame}
+
+\begin{frame}{Project Goal: Building the Data Foundation for Trajectory ML}
+% TODO: The end goal of this project, and the (planned) methodology
+
+\note{
+And that leads to the goal of this project, which is to building the data foundation for trajectory ML. More specifically, studying how the quality of training data affects model performance and how it can be systematically improved.
+}
+\end{frame}
+
+\begin{frame}{Methodology: Three Stages of Data Foundation}
+
+\note{
+To do that, we can break data foundation into three stages.
+The first stage defines and measures the quality of trajectory data, so that we have a clear understanding of what makes trajectory data good or bad.
+The second stage builds on that understanding, and develops filtering and curation strategies to improve the quality of existing data.
+And when the coverage of existing data is simply not enough, the third stage explores data augmentation that can synthesize realistic data to fill the gap, for example with generative models.
+}
+\end{frame}
+
+
+\appendix
+
+\begin{frame}[plain,noframenumbering]
+\begin{center}
+{\large Thank you!}
+\vspace{1cm}
+\\[0.5em]
+{\small \faEnvelope\ \href{mailto:s@yanlincs.com}{s@yanlincs.com} \\
+\faGlobe\ \href{https://www.yanlincs.com}{www.yanlincs.com}}
+\end{center}
+\end{frame}
+
+\end{document}
