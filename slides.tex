@@ -30,6 +30,7 @@ Christian S. Jensen\and
 % \AtBeginSection{}  % Remove section title slides
 \AtBeginSubsection{}  % Remove subsection title slides
 \setbeamertemplate{navigation symbols}{}  % Remove bottom nav tools
+\BeforeBeginEnvironment{figure}{\vspace{1em}}
 % \setbeamertemplate{headline}{}  % Remove top navbar
 \ifdefined\hidenotes\else
   \setbeameroption{show notes on second screen=right}
@@ -95,7 +96,6 @@ subsubsectionstyle=show/shaded/hide]
 \begin{frame}{What is a Trajectory?}
 A \textbf{recording of the movement} of an object or a human from one location to another, formally a sequence of points in the form of \textbf{time-stamped locations}.
 
-\vspace{1em}
 \centering
 \begin{minipage}[b]{0.45\textwidth}
 \begin{figure}
@@ -123,9 +123,8 @@ As their name suggests, they record the movement of a vehicle and a vessel, resp
 \end{frame}
 
 \begin{frame}{How Useful are Trajectories?}
-Lots of trajectory-related tasks that have direct real-world use cases, or can be used for intermediate data processing.
+Lots of \textbf{trajectory-related tasks} that have direct real-world use cases, or can be used for intermediate data processing.
 
-\vspace{1em}
 \centering
 \begin{minipage}[b]{0.45\textwidth}
 \begin{figure}
@@ -155,7 +154,6 @@ These tasks have direct real-world use cases, for example Uber can use anomaly d
 \begin{frame}{Why Machine Learning on Trajectories?}
 ML models are effective in \textbf{finding patterns} from trajectory data and performing trajectory-related tasks \textbf{automatically}.
 
-\vspace{1em}
 \begin{figure}
 \centering
 \includegraphics[width=.85\textwidth]{./figures/traj-ml.pdf}
@@ -174,26 +172,24 @@ That leads to our first project proposal.
 \section{Representation Learning Generalization}
 
 \begin{frame}{Why Representation Learning on Trajectories?}
-\textit{One dedicated ML model for each mode/region/task combination} means designing, implementing, training, and deploying lots of models.
+\textbf{One dedicated ML model for each mode/region/task combination} means designing, implementing, training, and deploying lots of models.
 
-\vspace{1em}
 \begin{figure}
 \centering
 \includegraphics[width=.85\textwidth]{./figures/data-task-comb.pdf}
-\caption*{3 variants in each category leads to 27 combinations.}
+\caption*{3 variants in each category lead to 27 combinations.}
 \end{figure}
 
 \note{
 Let's assume we have trajectory data recording 3 different transportation modes, each from 3 different geographical regions, and we want to perform 3 different trajectory-related tasks on the data.
 
-If we were to use a dedicated machine learning model for each one of the combinations, we would need 27 models. For the sake of saving efforts in designing and implementing the models, as well as saving computational resources in training and deploying the models, we want to avoid doing that.
+If we were to use a dedicated machine learning model for each one of the combinations, we would need 27 models. For the sake of saving effort in designing and implementing the models, as well as saving computational resources in training and deploying the models, we want to avoid doing that.
 }
 \end{frame}
 
 \begin{frame}{Why Representation Learning on Trajectories?}
-The dream: \textbf{one unified representation learning model} that generalizes across modes, regions, and tasks.
+More optimal approach: \textbf{one unified representation learning model} that generalizes across modes, regions, and tasks.
 
-\vspace{1em}
 \begin{figure}
 \centering
 \includegraphics[width=.95\textwidth]{./figures/method.pdf}
@@ -208,21 +204,20 @@ Ideally, we want to have one unified representation learning model, which is cap
 
 \begin{frame}{Existing Efforts: Focused on Generalizing across Tasks}
 \begin{itemize}
-\item \textbf{CTLE} (\textit{Y. Lin et al, AAAI 2021}): Pre-trains location embeddings via masked language modeling on trajectories, then mean-pools them into trajectory embeddings reusable across tasks.
-\item \textbf{START} (\textit{J. Jiang et al, ICDE 2023}): Combines contrastive learning and masked language modeling on map-matched trajectories to learn versatile embeddings for diverse downstream tasks.
-\item \textbf{MMTEC} (\textit{Y. Lin et al, TKDE 2024}): Pairs a travel-semantics view and a continuous spatiotemporal view, then applies maximum multi-view entropy coding to obtain general embeddings applicable across tasks.
-\item \textbf{UniTE} (\textit{Y. Lin et al, TKDE 2025}): Surveys existing methods and provides a unified, modular pipeline so one set of pre-trained embeddings can be evaluated and reused across many tasks.
+\item \textbf{CTLE} (\textit{Y. Lin et al., AAAI 2021}): Pre-trains location embeddings via masked language modeling on trajectories, then mean-pools them into trajectory embeddings reusable across tasks.
+\item \textbf{START} (\textit{J. Jiang et al., ICDE 2023}): Combines contrastive learning and masked language modeling on map-matched trajectories to learn versatile embeddings for diverse downstream tasks.
+\item \textbf{MMTEC} (\textit{Y. Lin et al., TKDE 2024}): Pairs a travel-semantics view and a continuous spatiotemporal view, then applies maximum multi-view entropy coding to obtain general embeddings applicable across tasks.
+\item \textbf{UniTE} (\textit{Y. Lin et al., TKDE 2025}): Surveys existing methods and provides a unified, modular pipeline so one set of pre-trained embeddings can be evaluated and reused across many tasks.
 \end{itemize}
 
 \note{
-As of right now, trajectory representation learning that can generalize across different tasks is nothing new.
+Now, trajectory representation learning is not a new concept, and most existing efforts focus on generalizing across tasks.
 }
 \end{frame}
 
 \begin{frame}{Challenges of Generalizing across Modes and Regions}
-Trajectories from different modes and regions live in fundamentally different \textbf{spatial enviornments}, and are sampled at vastly different \textbf{intervals}.
+Trajectories from different modes and regions live in fundamentally different \textbf{spatial environments}, and are sampled at vastly different \textbf{intervals}.
 
-\vspace{1em}
 \centering
 \begin{minipage}[b]{0.45\textwidth}
 \begin{figure}
@@ -251,7 +246,6 @@ All these factors make it challenging to create a representation learning model 
 \begin{frame}{Project Goal: Generalized Trajectory Representation Learning}
 Develop trajectory representation learning that \textbf{generalizes across} transportation \textbf{modes}, geographic \textbf{regions}, and downstream \textbf{tasks}.
 
-\vspace{1em}
 \begin{figure}
 \centering
 \includegraphics[width=.95\textwidth]{./figures/method.pdf}
@@ -266,17 +260,16 @@ So, this project aims to develop trajectory representation learning that general
 \begin{frame}{Methodology: Unified Spatial Representation}
 Find a \textbf{unified representation of spatial information} in trajectories that works across different spatial environments.
 
-\vspace{1em}
 \begin{figure}
 \centering
 \includegraphics[width=.65\textwidth]{./figures/unified-spatial-rep.pdf}
-\caption*{Ployline-based spatial information representation.}
+\caption*{Polyline-based spatial information representation.}
 \end{figure}
 
 \note{
 And while the problem is challenging, we already have a few promising directions to explore.
 One of them is to find a unified representation of the spatial information of trajectory points in different spatial environments.
-For example, by abstracting both road networks and depth contours as sets of polylines and describing each trajectory point by its relative position to nearby polyline segments.
+For example, by abstracting both road networks and routes/depth contours as sets of polylines and describing each trajectory point by its relative position to nearby polyline segments.
 }
 \end{frame}
 
@@ -291,7 +284,7 @@ Find a \textbf{unified representation of temporal information} in trajectories t
 \begin{flushright}
 \footnotesize
 YaRN: Efficient Context Window Extension of Large Language Models,\\
-\textit{B. Peng et al, ICLR 2024}
+\textit{B. Peng et al., ICLR 2024}
 \end{flushright}
 
 \note{
@@ -306,21 +299,73 @@ And this concludes our first project. Moving to the second one.
 
 \section{Data Foundation Assessment}
 
-\begin{frame}{Diminishing Returns of Model Architecture Grinding}
-% TODO: How grinding "new designs" in NN architectures yields diminishing returns in trajectory ML
+\begin{frame}{Focusing on One Trajectory-related Task}
+The primary goal is typically to \textbf{improve the accuracy} of the task.
+The dominant approach is \textit{grinding the architectures} of the machine learning model.
+
+\begin{figure}
+\centering
+\includegraphics[width=.95\textwidth]{./figures/traj-ml-single.pdf}
+\caption*{Using trajectory machine learning to solve a trajectory-related task.}
+\end{figure}
 
 \note{
-Where we return our focus to one trajectory-related task. Usually, the primary goal is to improve the accuracy of that task.
+Where we return our focus to one trajectory-related task. Under this context, the primary goal is usually to improve the accuracy of that task.
 
-For the past few years, the dominant approach towards this goal is to grind the design of machine learning model architectures.
+For the past few years, the dominant approach towards this goal has been to grind the architectures of the machine learning model.
+}
+\end{frame}
 
+\begin{frame}{Diminishing Returns of Model Architecture Grinding}
+For example, on the trajectory recovery task:
+
+\vspace{1em}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+Method & Parameters & Accuracy (Chengdu, 4-min) \\
+\midrule
+MTrajRec & 5.03M & 65.79\% \\
+MM-STGED & 9.24M (+83.7\%) & 70.64\% (+4.85) \\
+PLMTrajRec (BERT) & 45.05M (+387.6\%) & 74.12\% (+3.48) \\
+\bottomrule
+\end{tabular}
+
+\begin{flushright}
+\footnotesize
+PLMTrajRec: A Scalable and Generalizable Trajectory Recovery Method\\
+with Pre-trained Language Models, \textit{T. Wei et al., NeurIPS 2025}
+\end{flushright}
+
+\vspace{1em}
+Is there a real problem in existing trajectory ML model architectures?
+
+\note{
 However, at this point, this approach yields diminishing returns in most cases.
 It also goes against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real "problem" in existing ML model architectures.
 }
 \end{frame}
 
 \begin{frame}{Potential in Data Foundation}
-% TODO: Shown in other domains, how improvements in data foundation could contribute greatly and meaningfully to the performance of ML models
+\begin{quote}
+``Many major AI breakthroughs occur only after we have the access to the right training data.''
+\end{quote}
+
+\vspace{-0.5em}
+\begin{flushright}
+\footnotesize
+Data-centric Artificial Intelligence: A Survey,
+\textit{D. Zha et al., ACM Computing Surveys 2025}
+\end{flushright}
+
+\vspace{0.8em}
+Other ML domains demonstrate that data foundation work offers tremendous potential to improve model performance.
+For example, in language model pretraining:
+\begin{itemize}
+\item \textbf{Dolma} (\textit{L. Soldaini et al., ACL 2024}): a ``positive compounding effect'' on model performance from stacking quality filtering, content filtering, and paragraph-level deduplication.
+\item \textbf{DataComp-LM} (\textit{J. Li et al., NeurIPS 2024}): a curated training set yields a ``6.6 percentage point improvement on MMLU while being trained with 40\% less compute.''
+\end{itemize}
 
 \note{
 Meanwhile, other machine learning domains have demonstrated that data foundation, including data quality, curation, and augmentation, offers tremendous potential to achieve said goal of improving accuracy.
@@ -328,6 +373,12 @@ Meanwhile, other machine learning domains have demonstrated that data foundation
 \end{frame}
 
 \begin{frame}{Missing Pieces in Trajectory Data Foundation}
+\begin{enumerate}
+\item Trajectory data can have lots of quality issues, and little effort exists on systematic quality assessment of trajectory data
+\item Public trajectory datasets usually have narrow coverage (in terms of modes, regions, movement behaviors, etc.)
+\end{enumerate}
+
+% TODO: Add figures for trajectory data quality issues
 
 \note{
 And there are lots of missing pieces in the data foundation of trajectory machine learning.
@@ -340,7 +391,12 @@ And little work exists on principled data curation or augmentation to improve th
 \end{frame}
 
 \begin{frame}{Project Goal: Building the Data Foundation for Trajectory ML}
-% TODO: The end goal of this project, and the (planned) methodology
+\begin{enumerate}
+\item Studying how the quality of training data affects trajectory ML model performance
+\item Studying how the quality can be systematically improved
+\end{enumerate}
+
+% TODO: Found a way to fill this empty page
 
 \note{
 And that leads to the goal of this project, which is to build the data foundation for trajectory ML. More specifically, studying how the quality of training data affects model performance and how it can be systematically improved.
@@ -348,6 +404,11 @@ And that leads to the goal of this project, which is to build the data foundatio
 \end{frame}
 
 \begin{frame}{Methodology: Three Stages of Data Foundation}
+\begin{enumerate}
+\item \textbf{Quality assessment}: define quality aspects of trajectory data and measure their impact on ML model performance
+\item \textbf{Data filtering}: remove low-quality subsets and curate high-quality subsets from existing data
+\item \textbf{Data augmentation}: synthesize realistic trajectories with generative models to improve coverage
+\end{enumerate}
 
 \note{
 To do that, we can break data foundation into three stages.
