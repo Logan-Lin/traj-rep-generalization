@@ -93,10 +93,28 @@ subsubsectionstyle=show/shaded/hide]
 \section{Background: Trajectory Machine Learning}
 
 \begin{frame}{What is a Trajectory?}
-% TODO: A formal definition of trajectory, and examples of vehicle/vessel trajectories
+A \textbf{recording of the movement} of an object or a human from one location to another, formally a sequence of points in the form of \textbf{time-stamped locations}.
+
+\vspace{1em}
+\centering
+\begin{minipage}[b]{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{./figures/vehicle-traj.pdf}
+\caption*{A vehicle trajectory.}
+\end{figure}
+\end{minipage}
+\hspace{.5cm}
+\begin{minipage}[b]{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{./figures/vessel-traj.pdf}
+\caption*{A vessel trajectory.}
+\end{figure}
+\end{minipage}
 
 \note{
-A trajectory records the movement of an object or a human from a location to another.
+A trajectory records the movement of an object or a human from one location to another.
 Formally, a trajectory is a sequence of points, with each point being a time-stamped location, so it is also a discretized representation of the continuous movement.
 
 Here you can see two examples of trajectories, a vehicle trajectory and a vessel trajectory.
@@ -105,7 +123,25 @@ As their name suggests, they record the movement of a vehicle and a vessel, resp
 \end{frame}
 
 \begin{frame}{How Useful are Trajectories?}
-% TODO: Common trajectory-related tasks and their corresponding real-world use cases
+Lots of trajectory-related tasks that have direct real-world use cases, or can be used for intermediate data processing.
+
+\vspace{1em}
+\centering
+\begin{minipage}[b]{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{./figures/anomaly-detection.pdf}
+\caption*{Anomaly detection.}
+\end{figure}
+\end{minipage}
+\hspace{.5cm}
+\begin{minipage}[b]{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{./figures/traj-recovery.pdf}
+\caption*{Trajectory recovery.}
+\end{figure}
+\end{minipage}
 
 \note{
 Trajectory data is useful, since there are lots of trajectory-related tasks that can be performed on the data.
@@ -117,7 +153,14 @@ These tasks have direct real-world use cases, for example Uber can use anomaly d
 \end{frame}
 
 \begin{frame}{Why Machine Learning on Trajectories?}
-% TODO: Motivation for trajectory machine learning
+ML models are effective in \textbf{finding patterns} from trajectory data and performing trajectory-related tasks \textbf{automatically}.
+
+\vspace{1em}
+\begin{figure}
+\centering
+\includegraphics[width=.85\textwidth]{./figures/traj-ml.pdf}
+\caption*{Using machine learning models to perform trajectory-related tasks.}
+\end{figure}
 
 \note{
 And within that context, trajectory machine learning is valuable, since it is effective in finding patterns from trajectory data, and performing trajectory-related tasks automatically.
@@ -131,7 +174,14 @@ That leads to our first project proposal.
 \section{Representation Learning Generalization}
 
 \begin{frame}{Why Representation Learning on Trajectories?}
-% TODO: Motivation for using RL techniques to implement trajectory ML
+\textit{One dedicated ML model for each mode/region/task combination} means designing, implementing, training, and deploying lots of models.
+
+\vspace{1em}
+\begin{figure}
+\centering
+\includegraphics[width=.85\textwidth]{./figures/data-task-comb.pdf}
+\caption*{3 variants in each category leads to 27 combinations.}
+\end{figure}
 
 \note{
 Let's assume we have trajectory data recording 3 different transportation modes, each from 3 different geographical regions, and we want to perform 3 different trajectory-related tasks on the data.
@@ -141,7 +191,13 @@ If we were to use a dedicated machine learning model for each one of the combina
 \end{frame}
 
 \begin{frame}{Why Representation Learning on Trajectories?}
-% TODO: Motivation for using RL techniques to implement trajectory ML
+The dream: \textbf{one unified representation learning model} that generalizes across modes, regions, and tasks.
+
+\vspace{1em}
+\begin{figure}
+\centering
+\includegraphics[width=.95\textwidth]{./figures/method.pdf}
+\end{figure}
 
 \note{
 Instead, one of the more optimal approaches would be to use representation learning techniques.
@@ -150,11 +206,41 @@ Ideally, we want to have one unified representation learning model, which is cap
 }
 \end{frame}
 
-\begin{frame}{Generalization Challenges}
-% TODO: Challenges of generalizing a trajectory RL model across geographic regions and across transportation modes
+\begin{frame}{Existing Efforts: Focused on Generalizing across Tasks}
+\begin{itemize}
+\item \textbf{CTLE} (\textit{Y. Lin et al, AAAI 2021}): Pre-trains location embeddings via masked language modeling on trajectories, then mean-pools them into trajectory embeddings reusable across tasks.
+\item \textbf{START} (\textit{J. Jiang et al, ICDE 2023}): Combines contrastive learning and masked language modeling on map-matched trajectories to learn versatile embeddings for diverse downstream tasks.
+\item \textbf{MMTEC} (\textit{Y. Lin et al, TKDE 2024}): Pairs a travel-semantics view and a continuous spatiotemporal view, then applies maximum multi-view entropy coding to obtain general embeddings applicable across tasks.
+\item \textbf{UniTE} (\textit{Y. Lin et al, TKDE 2025}): Surveys existing methods and provides a unified, modular pipeline so one set of pre-trained embeddings can be evaluated and reused across many tasks.
+\end{itemize}
 
 \note{
 As of right now, trajectory representation learning that can generalize across different tasks is nothing new.
+}
+\end{frame}
+
+\begin{frame}{Challenges of Generalizing across Modes and Regions}
+Trajectories from different modes and regions live in fundamentally different \textbf{spatial enviornments}, and are sampled at vastly different \textbf{intervals}.
+
+\vspace{1em}
+\centering
+\begin{minipage}[b]{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{./figures/vehicle-traj.pdf}
+\caption*{A vehicle trajectory.}
+\end{figure}
+\end{minipage}
+\hspace{.5cm}
+\begin{minipage}[b]{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{./figures/vessel-traj.pdf}
+\caption*{A vessel trajectory.}
+\end{figure}
+\end{minipage}
+
+\note{
 But generalization across modes and regions is challenging and relatively understudied.
 
 Back to the two examples we saw earlier, vehicle trajectories on road networks and vessel trajectories at sea live in fundamentally different spatial environments. They are also usually sampled at vastly different intervals.
@@ -163,7 +249,13 @@ All these factors make it challenging to create a representation learning model 
 \end{frame}
 
 \begin{frame}{Project Goal: Generalized Trajectory Representation Learning}
-% TODO: The end goal of this project, and the (planned) methodology
+Develop trajectory representation learning that \textbf{generalizes across} transportation \textbf{modes}, geographic \textbf{regions}, and downstream \textbf{tasks}.
+
+\vspace{1em}
+\begin{figure}
+\centering
+\includegraphics[width=.95\textwidth]{./figures/method.pdf}
+\end{figure}
 
 \note{
 Despite its challenging nature, it is a practical problem with much potential, and we aim to solve the problem in this project.
@@ -172,14 +264,35 @@ So, this project aims to develop trajectory representation learning that general
 \end{frame}
 
 \begin{frame}{Methodology: Unified Spatial Representation}
+Find a \textbf{unified representation of spatial information} in trajectories that works across different spatial environments.
+
+\vspace{1em}
+\begin{figure}
+\centering
+\includegraphics[width=.65\textwidth]{./figures/unified-spatial-rep.pdf}
+\caption*{Ployline-based spatial information representation.}
+\end{figure}
 
 \note{
 And while the problem is challenging, we already have a few promising directions to explore.
-One of them is to find a unified representation of the spatial information of trajectory points in different spatial environments. For example, by abstracting both road networks and depth contours as sets of polylines and describing each trajectory point by its relative position to nearby polyline segments.
+One of them is to find a unified representation of the spatial information of trajectory points in different spatial environments.
+For example, by abstracting both road networks and depth contours as sets of polylines and describing each trajectory point by its relative position to nearby polyline segments.
 }
 \end{frame}
 
 \begin{frame}{Methodology: Generalized Sampling Interval Handling}
+Find a \textbf{unified representation of temporal information} in trajectories that can deal with variations in sampling intervals.
+
+\vspace{2em}
+\begin{quote}
+``A direct extrapolation does not perform well on sequences\ldots\ larger than the pre-trained limit, [whereas] interpolating the position indices within the pre-trained limit works well with the help of a small amount of fine-tuning.''
+\end{quote}
+
+\begin{flushright}
+\footnotesize
+YaRN: Efficient Context Window Extension of Large Language Models,\\
+\textit{B. Peng et al, ICLR 2024}
+\end{flushright}
 
 \note{
 Another direction is to deal with variation in sampling intervals, taking inspiration from the LLM community.
