@@ -147,7 +147,7 @@ Trajectory data is useful, since there are lots of trajectory-related tasks that
 
 For example, anomaly detection that identifies behaviors of vehicles or vessels that deviate from normal patterns, and trajectory recovery that fills gaps in the recorded trajectory to more accurately represent the continuous movement.
 
-These tasks have direct real-world use cases, for example Uber can use anomaly detection to flag "bad actors"; and tasks like trajectory recovery can be used for intermediate data processing.
+These tasks have direct real-world use cases. For example, Uber can use anomaly detection to flag ``bad actors'', and tasks like trajectory recovery can be used for intermediate data processing.
 }
 \end{frame}
 
@@ -310,7 +310,7 @@ The dominant approach is \textit{grinding the architectures} of the machine lear
 \end{figure}
 
 \note{
-Where we return our focus to one trajectory-related task. Under this context, the primary goal is usually to improve the accuracy of that task.
+Now we return our focus to one trajectory-related task. In this context, the primary goal is usually to improve the accuracy of that task.
 
 For the past few years, the dominant approach towards this goal has been to grind the architectures of the machine learning model.
 }
@@ -343,7 +343,7 @@ Is there a real problem in existing trajectory ML model architectures?
 
 \note{
 However, at this point, this approach yields diminishing returns in most cases.
-It also goes against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real "problem" in existing ML model architectures.
+It also goes against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real ``problem'' in existing ML model architectures.
 }
 \end{frame}
 
@@ -374,11 +374,17 @@ Meanwhile, other machine learning domains have demonstrated that data foundation
 
 \begin{frame}{Missing Pieces in Trajectory Data Foundation}
 \begin{enumerate}
-\item Trajectory data can have lots of quality issues, and little effort exists on systematic quality assessment of trajectory data
-\item Public trajectory datasets usually have narrow coverage (in terms of modes, regions, movement behaviors, etc.)
+\item Trajectory data can have \textbf{lots of quality issues}, and little effort exists on systematic quality assessment of trajectory data
+\begin{itemize}
+\item \textit{Positional shift} due to error of positioning systems
+\item \textit{Missing points} due to long sampling intervals or data loss during transmission
+\end{itemize}
+\item Public trajectory datasets usually have \textbf{narrow coverage}
+\begin{itemize}
+\item Collected from \textit{one city} or \textit{one maritime region}
+\item Capture a \textit{narrow set} of trip purposes, road types, vessel behaviors, etc.
+\end{itemize}
 \end{enumerate}
-
-% TODO: Add figures for trajectory data quality issues
 
 \note{
 And there are lots of missing pieces in the data foundation of trajectory machine learning.
@@ -395,8 +401,6 @@ And little work exists on principled data curation or augmentation to improve th
 \item Studying how the quality of training data affects trajectory ML model performance
 \item Studying how the quality can be systematically improved
 \end{enumerate}
-
-% TODO: Found a way to fill this empty page
 
 \note{
 And that leads to the goal of this project, which is to build the data foundation for trajectory ML. More specifically, studying how the quality of training data affects model performance and how it can be systematically improved.
