@@ -1,6 +1,4 @@
-.PHONY: all clean main slides slides-wonote
-
-all: main slides
+all: main slides slides-note
 
 main:
 	latexmk -pdf -bibtex -output-directory=out -interaction=nonstopmode -shell-escape main.tex
