@@ -305,29 +305,17 @@ The dominant approach is \textit{grinding the architectures} of the machine lear
 \caption*{Using trajectory machine learning to solve a trajectory-related task.}
 \end{figure}
 
-\note{
-Now we return our focus to one trajectory task. In this context, the primary goal is usually to improve the accuracy of that task.
-}
-\end{frame}
-
-\begin{frame}{Focusing on One Trajectory-related Task}
-The primary goal is typically to \textbf{improve the accuracy} of the task.
-The dominant approach is \textit{grinding the architectures} of the machine learning model.
-
-\begin{figure}
-\centering
-\includegraphics[width=.95\textwidth]{./figures/traj-ml-single.pdf}
-\caption*{Using trajectory machine learning to solve a trajectory-related task.}
-\end{figure}
-
 \begin{tikzpicture}[remember picture, overlay]
-  \draw[red, line width=2.5pt, rounded corners=5.0pt]
+  \draw<2>[red, line width=2.5pt, rounded corners=5.0pt]
     ([xshift=-1.5cm, yshift=-1.65cm]current page.center)
     rectangle
     ([xshift= 1.5cm, yshift= 0.8cm]current page.center);
 \end{tikzpicture}
 
-\note{
+\note<1>{
+Now we return our focus to one trajectory task. In this context, the primary goal is usually to improve the accuracy of that task.
+}
+\note<2>{
 For the past few years, the dominant approach towards this goal has been to grind this part, the architectures of the machine learning model.
 }
 \end{frame}
