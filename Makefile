@@ -1,5 +1,8 @@
 all: main slides slides-note
 
+export SOURCE_DATE_EPOCH := $(shell git log -1 --format=%ct 2>/dev/null || echo 0)
+export FORCE_SOURCE_DATE := 1
+
 main:
 	latexmk -pdf -bibtex -output-directory=out -interaction=nonstopmode -shell-escape main.tex
 
