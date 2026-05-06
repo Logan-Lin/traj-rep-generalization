@@ -113,7 +113,7 @@ A \textbf{recording of the movement} of an object or a human from one location t
 
 \note{
 A trajectory records the movement of an object or a human from one location to another.
-Formally, a trajectory is a sequence of points, with each point being a time-stamped location.
+Formally, it is a sequence of points, with each point being a time-stamped location.
 
 Here you can see two examples of trajectories, a vehicle trajectory and a vessel trajectory.
 }
@@ -142,7 +142,7 @@ Lots of \textbf{trajectory-related tasks} that have direct real-world use cases,
 \note{
 Trajectory data is useful, since there are lots of trajectory-related tasks that can be performed on the data.
 
-For example, anomaly detection that identifies behaviors of vehicles or vessels that deviate from normal patterns, and trajectory recovery that fills gaps in the recorded trajectory.
+For example, anomaly detection that identifies driving behaviors that are not normal, and trajectory recovery that fills gaps in the trajectory.
 
 These tasks have direct real-world use cases, or can be used for intermediate data processing.
 }
@@ -158,7 +158,7 @@ ML models are effective in \textbf{finding patterns} from trajectory data and pe
 \end{figure}
 
 \note{
-And within that context, trajectory machine learning is valuable, since it is effective in finding patterns from trajectory data, and performing trajectory-related tasks automatically.
+And within that context, trajectory machine learning is valuable, since it is effective in finding patterns from the data, and performing tasks automatically.
 
 That leads to our first project proposal.
 }
@@ -177,9 +177,10 @@ That leads to our first project proposal.
 \end{figure}
 
 \note{
-Let's assume we have trajectory data recording 3 different transportation modes, each from 3 different geographical regions, and we want to perform 3 different trajectory-related tasks on the data.
+Let's assume we have trajectory data recording 3 different transportation modes, each from 3 different geographical regions, and we want to perform 3 different tasks on the data.
 
-If we were to use a dedicated machine learning model for each one of the combinations, we would need 27 models. For the sake of saving effort in designing, implementing, training, and deploying the models, we want to avoid doing that.
+If we were to use a dedicated machine learning model for each combination, we would need 27 models.
+Considering that we would have to design, implement, train, and deploy each model, we want to avoid doing that.
 }
 \end{frame}
 
@@ -194,7 +195,7 @@ A better approach: \textbf{one unified representation learning model} that gener
 \note{
 Instead, one of the better approaches would be to use representation learning techniques.
 
-Ideally, we want to have one unified representation learning model, which is capable of learning latent representations (in the form of embedding vectors) of trajectories sourced from different modes and regions, and can be used to perform various tasks.
+Ideally, we want to have one unified representation learning model, which is capable of learning latent representations of trajectories that works across all combinations.
 }
 \end{frame}
 
@@ -207,7 +208,7 @@ Ideally, we want to have one unified representation learning model, which is cap
 \end{itemize}
 
 \note{
-Now, trajectory representation learning is not a new concept, and most existing efforts focus on generalizing across tasks.
+Now, trajectory representation learning is not a new concept, and most existing efforts focus on generalizing across tasks, as you can see from this list of representative works.
 }
 \end{frame}
 
@@ -234,8 +235,10 @@ Trajectories from different modes and regions live in fundamentally different \t
 \note{
 Comparatively, generalization across modes and regions is relatively understudied.
 
-Back to the two examples we saw earlier, intuitively, vehicle trajectories on road networks and vessel trajectories at sea live in fundamentally different spatial environments. They are also usually sampled at vastly different intervals.
-All these factors make it challenging for any machine learning model to generalize across vehicle and vessel trajectories.
+Back to the two examples we saw earlier, intuitively, vehicle trajectories on road networks and vessel trajectories at sea live in fundamentally different spatial environments.
+They are also sampled at vastly different intervals.
+
+These factors make it challenging for any machine learning model to generalize across vehicle and vessel trajectories.
 }
 \end{frame}
 
@@ -249,7 +252,8 @@ Develop trajectory representation learning that \textbf{generalizes across} tran
 
 \note{
 But, as computer engineers, we are not afraid of challenges, so we aim to solve the problem in this project.
-That is to say, this project aims to develop trajectory representation learning that generalizes, not only across tasks, but also across geographic regions and transportation modes.
+
+That is to say, this project aims to develop trajectory representation learning that generalizes, not only across tasks, but also across modes and regions.
 }
 \end{frame}
 
@@ -265,8 +269,8 @@ Find a \textbf{unified representation of spatial information} in trajectories th
 \note{
 And while the problem is challenging, we already have a few promising directions to explore.
 
-One of them is to find a unified representation of the spatial information that works across different spatial environments.
-For example, we can abstract both road networks and routes/depth contours as sets of polylines and describe each trajectory point by its relative position to nearby polylines.
+First, we want to find a unified spatial representation that works across different spatial environments.
+For example, we can abstract spatial environments as polylines and describe each trajectory point by its relative position to nearby polylines.
 }
 \end{frame}
 
@@ -286,7 +290,7 @@ YaRN: Efficient Context Window Extension of Large Language Models,\\
 
 \note{
 And to deal with variation in sampling intervals, we can take inspiration from the LLM community.
-They have developed techniques for extending the context window of LMs beyond training-time lengths, and we plan to explore whether similar scaling strategies can be adapted to handle the sampling interval variation in trajectory data.
+They have developed techniques for extending the context window of LMs beyond training-time lengths, and we can explore whether similar strategies can be adapted to handle variation in sampling intervals.
 
 And this concludes our first project. Moving to the second one.
 }
@@ -348,10 +352,10 @@ with Pre-trained Language Models, \textit{T. Wei et al., NeurIPS 2025}
 Is there a \textbf{real problem} in existing trajectory ML model architectures?
 
 \note{
-However, at this point, this approach yields diminishing returns in most cases.
-For example, in this recent trajectory recovery paper, the proposed model uses several times more parameters than comparison models, but only gains a few percentage points in accuracy.
+However, at this point, this approach has diminishing returns in most cases.
+For example, in this recent trajectory recovery paper, the proposed model uses several times more parameters than the baselines, but only gains a few percentage points in accuracy.
 
-It also goes against the idea of problem-based learning, since it is becoming increasingly questionable whether there is a real ``problem'' in existing ML model architectures.
+It also goes against the idea of problem-based learning, since you just gota ask, is a real ``problem'' in existing ML model architectures?
 }
 \end{frame}
 
@@ -398,7 +402,7 @@ For example, in language model pretraining:
 \end{itemize}
 
 \note{
-Meanwhile, other machine learning domains have demonstrated that data foundation, including data quality, curation, and augmentation, offers tremendous potential to achieve said goal of improving accuracy.
+Meanwhile, other machine learning domains have demonstrated that, data foundation, offers tremendous potential to achieve said goal of improving accuracy.
 }
 \end{frame}
 
@@ -420,9 +424,9 @@ Meanwhile, other machine learning domains have demonstrated that data foundation
 \note{
 And there are lots of missing pieces in the data foundation of trajectory machine learning.
 
-First of all, trajectory data inherently can have lots of quality issues, like positional shift and missing points, and little effort exists on systematically assessing the quality of trajectory data.
+First of all, trajectory data inherently can have lots of quality issues, and little effort exists on systematically measuring the quality of trajectory data.
 
-Additionally, most public trajectory datasets also have narrow coverage. And little work exists on principled data curation or augmentation to improve this situation.
+Additionally, most public trajectory datasets have narrow coverage. And little work exists on principled solutions improve this situation.
 }
 \end{frame}
 
@@ -440,7 +444,7 @@ Additionally, most public trajectory datasets also have narrow coverage. And lit
 \note{
 That leads to the goal of this project, which is to build the data foundation for trajectory ML.
 
-More specifically, studying how the quality of training data affects model performance and how it can be systematically improved.
+More specifically, studying how the quality of training data affects model performance, and how it can be systematically improved.
 }
 \end{frame}
 
@@ -456,9 +460,9 @@ To do that, we can break data foundation into three stages.
 
 The first stage defines and measures the quality of trajectory data, so that we have a clear understanding of what makes trajectory data good or bad.
 
-The second stage builds on that understanding, and develops filtering and curation strategies to improve the quality of existing data.
+The second stage builds on that understanding, and develops strategies to improve the quality of existing data.
 
-And when the coverage of existing data is simply not enough, the third stage explores data augmentation that can synthesize realistic data to fill the gap, for example with generative models.
+And when the coverage of existing data is simply not enough, the third stage explores data augmentation that can generate new data to fill the gap, for example with generative models.
 }
 \end{frame}
 
