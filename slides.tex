@@ -200,10 +200,10 @@ Ideally, we want to have one unified representation learning model, which is cap
 
 \begin{frame}{Existing Efforts: Focused on Generalizing across Tasks}
 \begin{itemize}
-\item \textbf{CTLE} (\textit{Y. Lin et al., AAAI 2021}): Pre-trains location embeddings via masked language modeling on trajectories, then mean-pools them into trajectory embeddings reusable across tasks.
-\item \textbf{START} (\textit{J. Jiang et al., ICDE 2023}): Combines contrastive learning and masked language modeling on map-matched trajectories to learn versatile embeddings for diverse downstream tasks.
-\item \textbf{MMTEC} (\textit{Y. Lin et al., TKDE 2024}): Pairs a travel-semantics view and a continuous spatiotemporal view, then applies maximum multi-view entropy coding to obtain general embeddings applicable across tasks.
-\item \textbf{UniTE} (\textit{Y. Lin et al., TKDE 2025}): Surveys existing methods and provides a unified, modular pipeline so one set of pre-trained embeddings can be evaluated and reused across many tasks.
+\item \textbf{CTLE} (\textit{Y. Lin et al., AAAI 2021}): Pre-trains location embeddings via masked language modeling on trajectories, then mean-pools them into trajectory embeddings \textit{reusable across tasks}.
+\item \textbf{START} (\textit{J. Jiang et al., ICDE 2023}): Combines contrastive learning and masked language modeling on map-matched trajectories to learn versatile embeddings for \textit{diverse downstream tasks}.
+\item \textbf{MMTEC} (\textit{Y. Lin et al., TKDE 2024}): Pairs a travel-semantics view and a continuous spatiotemporal view, then applies maximum multi-view entropy coding to obtain general embeddings \textit{applicable across tasks}.
+\item \textbf{UniTE} (\textit{Y. Lin et al., TKDE 2025}): Surveys existing methods and provides a unified, modular pipeline so one set of pre-trained embeddings can be evaluated and \textit{reused across many tasks}.
 \end{itemize}
 
 \note{
@@ -409,6 +409,7 @@ Meanwhile, other machine learning domains have demonstrated that data foundation
 \item \textit{Positional shift} due to error of positioning systems
 \item \textit{Missing points} due to long sampling intervals or data loss during transmission
 \end{itemize}
+\vspace{0.5em}
 \item Public trajectory datasets usually have \textbf{narrow coverage}
 \begin{itemize}
 \item Collected from \textit{one city} or \textit{one maritime region}
